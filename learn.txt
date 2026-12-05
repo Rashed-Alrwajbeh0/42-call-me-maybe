@@ -1,0 +1,77 @@
+# الأسماء بالإنجليزية للتعلّم
+
+أجبتك بالعربية حسب طلبك، والمصطلحات هنا بالإنجليزية لتبحث عنها.
+
+## المرحلة 0: Python Basics
+- Type hints (`typing` module)
+- Docstrings (PEP 257)
+- `argparse`
+- Exception handling (`try/except`)
+- Context managers (`with open(...)`)
+- `pydantic` (BaseModel, validation)
+- `uv` (package manager, `uv sync`, `uv run`)
+- `flake8` and `mypy`
+- Makefile basics
+- `pytest` or `unittest`
+
+## المرحلة 1: How LLMs work
+- Large Language Model (LLM)
+- Token / Tokenization
+- Input IDs
+- Logits
+- Softmax and probabilities
+- Next-token prediction
+- Autoregressive generation
+- Greedy decoding
+- Stop token / EOS (end of sequence)
+- Chat template (system / user / assistant)
+
+## المرحلة 2: Vocabulary and Tokenizer
+- Vocabulary file (vocab.json)
+- Byte-Pair Encoding (BPE)
+- Byte-level BPE
+- Token-to-ID and ID-to-token mapping
+- Special tokens (`<|im_start|>`, `<|im_end|>`)
+
+## المرحلة 3: Masking
+- Logit masking
+- Logits processor
+- `-inf` (negative infinity)
+- `numpy` (`argmax`, `np.full`, array indexing)
+
+## المرحلة 4: Constrained Decoding
+- Constrained decoding
+- Structured generation
+- Finite State Machine (FSM)
+- State machine
+- JSON schema
+- Prefix matching
+- Forced tokens (deterministic tokens)
+- JSON string escaping
+- Type constraints (number, string, boolean)
+
+## المرحلة 5: Prompting and Accuracy
+- Prompt engineering
+- Few-shot prompting
+- System prompt
+- Function calling (tool use)
+- Regular expressions (regex)
+- Evaluation / accuracy measurement
+
+## المرحلة 6: Delivery
+- Error handling and graceful failure
+- Unit testing and edge cases
+- Virtual environments
+- `.gitignore`
+- README writing
+- Code review / peer review
+
+## كلمات بحث مفيدة
+ابحث في Google أو YouTube بهذه العبارات:
+- `how LLM tokenization works BPE`
+- `constrained decoding LLM structured output`
+- `logits processor mask invalid tokens`
+- `JSON finite state machine generation`
+- `Qwen3 tokenizer byte level vocab`
+
+هل تريد أن أشرح لك أول مصطلحين من المرحلة 1، وهما Token وLogits، بمثال صغير؟

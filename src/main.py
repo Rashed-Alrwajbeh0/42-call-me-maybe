@@ -55,8 +55,9 @@ def determain_type(functions, func_name, parameter_name):
         if i["name"] == func_name:
             return i["parameters"][parameter_name]["type"]
 
-def determain_function(functions, func_name) -> map:
+def determain_function(functions, func_name):
     for i in functions:
+        print(i["name"], func_name)
         if i["name"] == func_name:
             return i
 
@@ -68,7 +69,11 @@ def convert_to_map(string: str, promet, functions, model):
     answer.update({"name": split_str[0]})
     tmep = {}
     j = 0
+    print(split_str[0])
+    print(split_str)
+    print("---------------")
     current_function = determain_function(functions, split_str[0])
+    print(current_function)
     current_function_paramters_keys = list(current_function["parameters"].keys())
     current_function_paramters = current_function["parameters"]
     for i in range(1, len(split_str)):
@@ -83,17 +88,57 @@ def convert_to_map(string: str, promet, functions, model):
 def determain_the_function(model, functions, promet, vocap):
     model_resault = send_promet(
         promet = "<|im_start|>system\n"
-        "You are very good at choosing a function , so i want your help to know what the function i must use."
-        "\n i will give you some functions and for each function i will give you a description for it wich decsripe how the function work, "
-        f"also i will send you tha paramters of each function and the return type of it and here are the functions:\n{functions}."
-        "your job is to help me with detrmaine wich function to use by give me the name of the function and what is the value of each parameter that used in the function"
-        "the output must be like this format:\nThe value of ths function name,the value of the first parameter.\n"
-        "and if there are more one paramter just add (,) and then write (the value of it).\nthis is some examples of the outuput format:\n"
-        "fn_add_numbers,6,8\nfn_add_numbers,0,63\nfn_substitute_string_with_regex,Replace all digits in \"a1b2\" with X,\\\\d,X\netc...\n"
-        "be sure that it is forbidden the output contain any thing else!!"
+        f'''
+            You are very good at choosing a function, so I want your help to know which function I must use.
+            I will give you some functions, and for each function I will give you a description of how it works,
+            the parameters of each function, and its return type.
+            Your job is to tell me which function to use by giving me the name of the function and the value of each parameter.
+            The output format must be:
+            The_Function_name,The_Value_of_The_First_Parameter,The_Value_of_The_Second_Parameter,The_Value_of_The_Third_Parameter
+
+            Here are some examples. If the functions are:
+            {{
+                "name": "fn_substraction_numbers",
+                "description": "subtract two numbers together and return their sum.",
+                "parameters": {{
+                    "a": {{ "type": "number" }},
+                    "b": {{ "type": "number" }}
+                }},
+                "returns": {{ "type": "number" }}
+            }},
+            {{
+                "name": "count_numbers",
+                "description": "count the number of digits in str.",
+                "parameters": {{
+                    "str": {{ "type": "string" }}
+                }},
+                "returns": {{ "type": "number" }}
+            }},
+            {{
+                "name": "fj_find_word",
+                "description": "Find a word in the str.",
+                "parameters": {{
+                    "word": {{ "type": "string" }},
+                    "str": {{ "type": "string" }}
+                }},
+                "returns": {{ "type": "bool" }}
+            }}
+
+            If the input is: What is the substraction of 6 and 2
+            The output: fn_substraction_numbers,6,2
+
+            If the input is: How many digits in "Hi555"
+            The output: count_numbers,Hi555
+
+            If the input is: if the string "Rashed" in the string "Hi my name is Rashed"
+            The output: fj_find_word,Rashed,Hi my name is Rashed
+
+            The functions are: {functions}
+            The input is: {promet}
+        '''
         "<|im_end|>\n"
         "<|im_start|>user\n"
-        f"{promet}"
+        "The output is:\n"
         "<|im_end|>\n"
         "<|im_start|>assistant\n"
         "<think>\n\n</think>\n\n",
