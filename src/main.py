@@ -1,9 +1,10 @@
-import llm_sdk
+from validation import Validation, BaseModel
+from pydantic import Field
 import numpy as np
+import llm_sdk
+import json
 import sys
 import os
-import json
-from pydantic import BaseModel, Field
 
 def load_json_file(path: str):
 	with open(path, "r") as f:
@@ -44,8 +45,7 @@ def check_paths(functions_definition_file, input_file, output_file):
         return 0
 
 
-class MyModule(BaseModel):
-    model: llm_sdk = Field()
+
 
 def main():
     argv = sys.argv
@@ -62,10 +62,17 @@ def main():
         output_file = argv[argv.index("--output") + 1]
     else:
         output_file = "data/output/function_calls.json"
-    #print(os.path.exists(output_file))
     if (not check_paths(functions_definition_file, input_file, output_file)):
         print("Error: Please enter a vailabe path !!")
         return
+    validator = Validation(
+        function_defention_file_path = functions_definition_file,
+        promet_file_path = input_file
+    )
+    if not validator.check_all():
+        return
+    functions_list = validator.functions_list
+    promets_list = validator.promets_list
     try:
         with open(functions_definition_file) as f:
             functions = json.load(f)
