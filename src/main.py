@@ -5,6 +5,9 @@ import llm_sdk
 import json
 import sys
 import os
+from decoder import Decoder
+from llm_sdk import Small_LLM_Model
+
 
 def load_json_file(path: str):
 	with open(path, "r") as f:
@@ -73,27 +76,33 @@ def main():
         return
     functions_list = validator.functions_list
     promets_list = validator.promets_list
-    try:
-        with open(functions_definition_file) as f:
-            functions = json.load(f)
-    except Exception as e:
-        print(e)
-        return
-    model = llm_sdk.Small_LLM_Model()
-    answer = []
-    vocap = load_json_file(model.get_path_to_vocab_file())
-    #with open(input_file, "r") as f:
-    #    data = json.load(f)
-    #    for i in data:
-    #        answer.append(determain_the_function(model, functions, i["prompt"], vocap))
-    #with open(output_file, "w") as f:
-    #    json.dump(answer, f)
-    print(answer)
+    #try:
+    #    with open(functions_definition_file) as f:
+    #        functions = json.load(f)
+    #except Exception as e:
+    #    print(e)
+    #    return
+    #model = llm_sdk.Small_LLM_Model()
+    #answer = []
+    #vocap = load_json_file(model.get_path_to_vocab_file())
+    ##with open(input_file, "r") as f:
+    ##    data = json.load(f)
+    ##    for i in data:
+    ##        answer.append(determain_the_function(model, functions, i["prompt"], vocap))
+    ##with open(output_file, "w") as f:
+    ##    json.dump(answer, f)
+    #print(answer)
+    MyDecoder = Decoder()
+    MyDecoder.start(promets=promets_list, functions=functions_list)
 
 if __name__ == "__main__":
     import time
     
     start = time.perf_counter()
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        print(e)
     elapsed = time.perf_counter() - start
     print(f"took {elapsed:.2f} seconds")
+
