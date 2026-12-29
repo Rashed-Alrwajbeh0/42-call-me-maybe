@@ -184,7 +184,7 @@ The token masks are not complete JSON grammars. For example, the numeric mask do
 
 ## Testing strategy
 
-The implementation was developed using manual tests, static analysis and Moulinette evaluation.
+The implementation was developed using manual tests and static analysis.
 
 The following cases are important for validating the decoder:
 
@@ -202,13 +202,6 @@ Run static analysis using:
 ```bash
 make lint
 make lint-strict
-```
-
-Where the Moulinette package and evaluation datasets are available, the generated output can be evaluated using:
-
-```bash
-uv run python -m moulinette grade_student_answers \
-    data/output/function_calls.json --set=public
 ```
 
 For each test, the generated function name and parameter values should be compared with the expected result. Accuracy can be calculated as the number of correct function calls divided by the total number of test cases. Execution time can be measured using the timing output from the main script.
