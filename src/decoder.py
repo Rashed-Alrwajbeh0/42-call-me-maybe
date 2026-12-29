@@ -80,20 +80,27 @@ class Decoder(BaseModel):
         return result
 
     def __state_1(self, templete: list[int]) -> None:
-        system_promet = f'''
-				<|im_start|>system\n
-				You are an ai agent and your task to choose the function neme.
-				i will give you all the function and the descreption of each one and what each one take 
-				and determain the function to use according to the prompt.
-				the functins are {self.all_functions}.
-				<|im_end|>\n
-				<|im_start|>user\n
-			'''
-        finish_promet = '''
-			<|im_end|>\n
-			<|im_start|>assistant\n
-			<think>\n\n</think>\n\n
-			'''
+        system_promet = (
+            "\n"
+            "\t\t\t\t<|im_start|>system\n\n"
+            "\t\t\t\tYou are an ai agent and your task to choose the "
+            "function neme.\n"
+            "\t\t\t\ti will give you all the function and the descreption of "
+            "each one and what each one take \n"
+            "\t\t\t\tand determain the function to use according to the "
+            "prompt.\n"
+            f"\t\t\t\tthe functins are {self.all_functions}.\n"
+            "\t\t\t\t<|im_end|>\n\n"
+            "\t\t\t\t<|im_start|>user\n\n"
+            "\t\t\t"
+        )
+        finish_promet = (
+            "\n"
+            "\t\t\t<|im_end|>\n\n"
+            "\t\t\t<|im_start|>assistant\n\n"
+            "\t\t\t<think>\n\n</think>\n\n\n"
+            "\t\t\t"
+        )
         TokenIDS = self.model.encode(system_promet).tolist()[0]
         TokenIDS += (
             templete + self.model.encode(finish_promet).tolist()[0]
@@ -129,12 +136,12 @@ class Decoder(BaseModel):
     def __string_mask(self) -> list[int]:
         return []
 
-    def __bool_mask(self) -> None:
-        answer: list[list[int]] = []
+    def __bool_mask(self) -> list[int]:
+        answer = []
         answer.append(self.model.encode("true").tolist()[0])
         answer.append(self.model.encode("false").tolist()[0])
         answer.append(self.model.encode(",").tolist()[0])
-        return
+        return answer
 
     def apply_mask(
         self, logits: list[float] | np.ndarray[Any, np.dtype[Any]],
@@ -149,22 +156,30 @@ class Decoder(BaseModel):
         else:
             return self.__softmax(logits)
 
-    def __state_4(self, allowed: list[int], num: int, promet:str) -> int:
-        system_promet = f'''
-				<|im_start|>system\n
-				You are an ai agent and your task to choose the function parameters.\n
-				i will give you all the function and the descreption of each one and what each one take as a parameters 
-				and determain the function paraneters to use according to the prompt.\n"
-				the functins are {self.all_functions}.
-				you must choose a number and you can choose , when you finish the current parameter.
-				<|im_end|>\n
-				<|im_start|>user\n
-			'''
-        finish_promet = '''
-			<|im_end|>\n
-			<|im_start|>assistant\n
-			<think>\n\n</think>\n\n
-			'''
+    def __state_4(self, allowed: list[int], num: int, promet: str) -> int:
+        system_promet = (
+            "\n"
+            "\t\t\t\t<|im_start|>system\n\n"
+            "\t\t\t\tYou are an ai agent and your task to choose the "
+            "function parameters.\n\n"
+            "\t\t\t\ti will give you all the function and the descreption of "
+            "each one and what each one take as a parameters \n"
+            "\t\t\t\tand determain the function paraneters to use according "
+            "to the prompt.\n\"\n"
+            f"\t\t\t\tthe functins are {self.all_functions}.\n"
+            "\t\t\t\tyou must choose a number and you can choose , when you "
+            "finish the current parameter.\n"
+            "\t\t\t\t<|im_end|>\n\n"
+            "\t\t\t\t<|im_start|>user\n\n"
+            "\t\t\t"
+        )
+        finish_promet = (
+            "\n"
+            "\t\t\t<|im_end|>\n\n"
+            "\t\t\t<|im_start|>assistant\n\n"
+            "\t\t\t<think>\n\n</think>\n\n\n"
+            "\t\t\t"
+        )
         TokenIDS = self.model.encode(system_promet).tolist()[0]
         TokenIDS += self.model.encode(promet).tolist()[0]
         TokenIDS += self.model.encode(finish_promet).tolist()[0]
@@ -185,28 +200,40 @@ class Decoder(BaseModel):
             self.generated.append(max_logit)
             return 1
 
-    def __state_5(self, not_allowed: list[int], promet:str) -> int:
-        system_promet = f'''
-				<|im_start|>system\n
-				You are an ai agent and your task to choose the function parameters.\n
-				i will give you all the function and the descreption of each one and what each one take as a parameters 
-				and determain the function paraneters to use according to the prompt.\n"
-				the functins are {self.all_functions}.
-                Extract the required string from the user's prompt.
-                Preserve the original capitalization exactly.
-                Do not change uppercase or lowercase letters.
-                Do not capitalize names.
-                Do not add or remove any characters.
-                End the JSON string with exactly one unescaped double quote.
-                Do not add an extra escaped quote at the end.
-				<|im_end|>\n
-				<|im_start|>user\n
-			'''
-        finish_promet = '''
-			<|im_end|>\n
-			<|im_start|>assistant\n
-			<think>\n\n</think>\n\n
-			'''
+    def __state_5(self, not_allowed: list[int], promet: str) -> int:
+        system_promet = (
+            "\n"
+            "\t\t\t\t<|im_start|>system\n\n"
+            "\t\t\t\tYou are an ai agent and your task to choose the "
+            "function parameters.\n\n"
+            "\t\t\t\ti will give you all the function and the descreption of "
+            "each one and what each one take as a parameters \n"
+            "\t\t\t\tand determain the function paraneters to use according "
+            "to the prompt.\n\"\n"
+            f"\t\t\t\tthe functins are {self.all_functions}.\n"
+            "                Extract the required string from the user's "
+            "prompt.\n"
+            "                Preserve the original capitalization "
+            "exactly.\n"
+            "                Do not change uppercase or lowercase "
+            "letters.\n"
+            "                Do not capitalize names.\n"
+            "                Do not add or remove any characters.\n"
+            "                End the JSON string with exactly one "
+            "unescaped double quote.\n"
+            "                Do not add an extra escaped quote at the "
+            "end.\n"
+            "\t\t\t\t<|im_end|>\n\n"
+            "\t\t\t\t<|im_start|>user\n\n"
+            "\t\t\t"
+        )
+        finish_promet = (
+            "\n"
+            "\t\t\t<|im_end|>\n\n"
+            "\t\t\t<|im_start|>assistant\n\n"
+            "\t\t\t<think>\n\n</think>\n\n\n"
+            "\t\t\t"
+        )
         TokenIDS = self.model.encode(system_promet).tolist()[0]
         TokenIDS += self.model.encode(promet).tolist()[0]
         TokenIDS += self.model.encode(finish_promet).tolist()[0]
@@ -229,22 +256,30 @@ class Decoder(BaseModel):
         self.answer += text[:end - 1] + ","
         return 0
 
-    def __state_6(self, allowed: list[int], promet:str) -> int:
-        system_promet = f'''
-				<|im_start|>system\n
-				You are an ai agent and your task to choose the function parameters.\n
-				i will give you all the function and the descreption of each one and what each one take as a parameters 
-				and determain the function paraneters to use according to the prompt.\n"
-				the functins are {self.all_functions}.
-				you must choose just (true or false) and you can choose , when you finish the current parameter.
-				<|im_end|>\n
-				<|im_start|>user\n
-			''' 
-        finish_promet = '''
-			<|im_end|>\n
-			<|im_start|>assistant\n
-			<think>\n\n</think>\n\n
-			''' 
+    def __state_6(self, allowed: list[int], promet: str) -> int:
+        system_promet = (
+            "\n"
+            "\t\t\t\t<|im_start|>system\n\n"
+            "\t\t\t\tYou are an ai agent and your task to choose the "
+            "function parameters.\n\n"
+            "\t\t\t\ti will give you all the function and the descreption of "
+            "each one and what each one take as a parameters \n"
+            "\t\t\t\tand determain the function paraneters to use according "
+            "to the prompt.\n\"\n"
+            f"\t\t\t\tthe functins are {self.all_functions}.\n"
+            "\t\t\t\tyou must choose just (true or false) and you can choose "
+            ", when you finish the current parameter.\n"
+            "\t\t\t\t<|im_end|>\n\n"
+            "\t\t\t\t<|im_start|>user\n\n"
+            "\t\t\t"
+        )
+        finish_promet = (
+            "\n"
+            "\t\t\t<|im_end|>\n\n"
+            "\t\t\t<|im_start|>assistant\n\n"
+            "\t\t\t<think>\n\n</think>\n\n\n"
+            "\t\t\t"
+        )
         TokenIDS = self.model.encode(system_promet).tolist()[0]
         TokenIDS += self.model.encode(promet).tolist()[0]
         TokenIDS += self.model.encode(finish_promet).tolist()[0]
@@ -270,10 +305,19 @@ class Decoder(BaseModel):
                 __current_function_paramters = function["parameters"]
         for parameter in __current_function_paramters:
             self.answer += f"\"{parameter}\":"
-            if __current_function_paramters[parameter]["type"] == "number" or __current_function_paramters[parameter]["type"] == "integer":
+            if (
+                __current_function_paramters[parameter]["type"] == "number"
+                or __current_function_paramters[parameter][
+                    "type"
+                ] == "integer"
+            ):
                 allowed = self.__number_mask()
                 num = 0
-                if  __current_function_paramters[parameter]["type"] == "integer":
+                if (
+                    __current_function_paramters[parameter][
+                        "type"
+                    ] == "integer"
+                ):
                     num = 1
                 self.generated = []
                 while self.__state_4(allowed, num, promet):
