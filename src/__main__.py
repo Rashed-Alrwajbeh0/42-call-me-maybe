@@ -1,10 +1,10 @@
 import sys
 import os
 try:
-    from validation import Validation
+    from src.validation import Validation
     from typing import Any
     import json
-    from decoder import Decoder
+    from src.decoder import Decoder
 except ModuleNotFoundError as e:
     print(e)
     sys.exit(0)
@@ -71,12 +71,12 @@ def main() -> None:
 
 if __name__ == "__main__":
     try:
-        import time
+        # import time
 
-        start = time.perf_counter()
+        # start = time.perf_counter()
         main()
-        elapsed = time.perf_counter() - start
-        print(f"took {elapsed:.2f} seconds")
+        # elapsed = time.perf_counter() - start
+        # print(f"took {elapsed:.2f} seconds")
     except KeyboardInterrupt:
         print("\n\nNOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO!!!"
               "\nWhy !!!!!!!!!\nTell me Why !!!\n"

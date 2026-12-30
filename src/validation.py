@@ -3,7 +3,7 @@ try:
     from pydantic import BaseModel, ValidationError
     from typing import Any
     import json
-    import schema
+    import src.schema as __schema__
 except ModuleNotFoundError as e:
     print(e)
     sys.exit(0)
@@ -18,8 +18,14 @@ class Validation(BaseModel):
     def _check_function_structure(self, functions: list[Any]) -> bool:
         for function in functions:
             try:
-                func = schema.function_schema.model_validate(function)
+                func = __schema__.function_schema.model_validate(function)
                 func_dict = dict(func)
+                if func_dict["name"] == "":
+                    raise ValueError("\n\nError : There is not "
+                                     "any sting in the name !!\n")
+                if func_dict["description"] == "":
+                    raise ValueError("\n\nError There is not any "
+                                     "string in the description !!\n")
                 for i in func_dict["parameters"]:
                     if list(func_dict["parameters"][i].keys()) != ["type"]:
                         raise ValueError(
@@ -79,7 +85,10 @@ class Validation(BaseModel):
     def _check_promt_structure(self, promts: list[Any]) -> bool:
         for promet in promts:
             try:
-                schema.promet_schema.model_validate(promet)
+                __schema__.promet_schema.model_validate(promet)
+                if promet["prompt"] == "":
+                    raise ValueError("\n\nError: There is not any "
+                                     "string in the prompt !!\n")
                 self.promets_list.append(promet["prompt"])
             except ValidationError as e:
                 print(f"Error in :\n\t{e.errors()[0]["loc"][0]}")

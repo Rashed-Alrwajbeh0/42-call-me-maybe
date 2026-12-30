@@ -1,9 +1,9 @@
 install:
 	uv sync
 run:
-	uv run src/main.py
+	uv run -m src
 debug:
-	uv run python -m pdb -m src/main.py
+	uv run python -m pdb -m src
 clean:
 	rm -rf $$(find . -name "__pycache__")
 	rm -rf $$(find . -name ".mypy_cache")
