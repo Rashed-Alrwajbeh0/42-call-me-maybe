@@ -1,8 +1,20 @@
-from pydantic import BaseModel, PrivateAttr, ConfigDict, Field
-from llm_sdk import Small_LLM_Model
-from typing import Any
-import numpy as np
-import json
+import sys
+try:
+    from pydantic import BaseModel, PrivateAttr, ConfigDict, Field
+    from typing import Any
+    import numpy as np
+    import json
+except ModuleNotFoundError as e:
+    print(e)
+    sys.exit(0)
+try:
+    from llm_sdk import Small_LLM_Model
+except KeyboardInterrupt:
+    print("\n\n Error before loading the model and the error is: Ctrl+c")
+    sys.exit(0)
+except Exception as e:
+    print(f"\n\nError berfore loading the model and the error is: {e}")
+    sys.exit(0)
 
 
 class Decoder(BaseModel):
@@ -14,10 +26,10 @@ class Decoder(BaseModel):
     all_functions: list[dict[str, Any]] = []
     my_functions: list[list[int]] = []
     generated: list[int] = []
-    model: Small_LLM_Model = Field(default=Small_LLM_Model())
     promets: list[str | None] = []
     STOP_TOKEN: int = 151645
     len_of_logits: int = 0
+    model: Small_LLM_Model = Field(default=Small_LLM_Model())
 
     __current_state: int = PrivateAttr(default=0)
 
@@ -361,10 +373,6 @@ class Decoder(BaseModel):
             temp = self.__state_2()
             self.__state_3(promet)
             self.answer += '}'
-            print(self.answer)
-            print()
-            print()
-            print()
             self.all_answers.append(json.loads(self.answer))
             self.answer = ""
         with open(output_file, "w") as f:

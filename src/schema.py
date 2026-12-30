@@ -1,5 +1,10 @@
-from pydantic import BaseModel
-from typing import Dict, Literal
+import sys
+try:
+    from pydantic import BaseModel
+    from typing import Dict, Literal
+except ModuleNotFoundError as e:
+    print(e)
+    sys.exit(0)
 
 
 class function_schema(BaseModel):

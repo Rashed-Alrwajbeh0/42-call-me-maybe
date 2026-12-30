@@ -1,9 +1,13 @@
-from validation import Validation
-from typing import Any
-import json
 import sys
 import os
-from decoder import Decoder
+try:
+    from validation import Validation
+    from typing import Any
+    import json
+    from decoder import Decoder
+except ModuleNotFoundError as e:
+    print(e)
+    sys.exit(0)
 
 
 def load_json_file(path: str) -> Any:
@@ -27,6 +31,7 @@ def check_paths(
         return 1
     except Exception:
         print("Error: unexpected error in Creating the output file !!")
+        sys.exit(0)
         return 0
 
 
@@ -47,7 +52,7 @@ def main() -> None:
     else:
         output_file = "data/output/function_calls.json"
     if (not check_paths(functions_definition_file, input_file, output_file)):
-        print("Error: Please enter a vailabe path !!")
+        print("Error: Please enter a availabe path !!")
         return
     validator = Validation(
         function_defention_file_path=functions_definition_file,
@@ -65,12 +70,18 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    import time
-
-    start = time.perf_counter()
     try:
+        import time
+
+        start = time.perf_counter()
         main()
-    except RuntimeError as e:
+        elapsed = time.perf_counter() - start
+        print(f"took {elapsed:.2f} seconds")
+    except KeyboardInterrupt:
+        print("\n\nNOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO!!!"
+              "\nWhy !!!!!!!!!\nTell me Why !!!\n"
+              "Why Ctrl + c :( !!!")
+        sys.exit(0)
+    except Exception as e:
         print(e)
-    elapsed = time.perf_counter() - start
-    print(f"took {elapsed:.2f} seconds")
+        sys.exit(0)

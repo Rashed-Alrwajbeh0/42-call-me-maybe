@@ -1,7 +1,12 @@
-from pydantic import BaseModel, ValidationError
-from typing import Any
-import json
-import schema
+import sys
+try:
+    from pydantic import BaseModel, ValidationError
+    from typing import Any
+    import json
+    import schema
+except ModuleNotFoundError as e:
+    print(e)
+    sys.exit(0)
 
 
 class Validation(BaseModel):
@@ -27,17 +32,17 @@ class Validation(BaseModel):
             except ValidationError as e:
                 print(f"Error in :\n\t{e.errors()[0]["loc"][0]}")
                 print(e.errors()[0]["msg"])
-                return False
+                sys.exit(0)
             except ValueError as e:
                 print(e)
-                return False
+                sys.exit(0)
             except Exception as e:
                 print(e)
                 print(
                     "\n\n\nThe error in the _check_function_structure"
                     " function in the valodation class !!"
                 )
-                return False
+                sys.exit(0)
         return True
 
     def _check_function_defention_file(self) -> bool:
@@ -57,20 +62,19 @@ class Validation(BaseModel):
                 "Hint: Comment not allowed in json file, so if you use"
                 " them remove them !!"
             )
-            return False
+            sys.exit(0)
         except FileNotFoundError:
             print(
                 f"Error: The file {self.function_defention_file_path}"
                 " not found !!"
             )
-            return False
+            sys.exit(0)
         except Exception as e:
             print(e)
             print(
                 "\n\n\nThe error in the _check_function_defention_file"
                 " function in the valodation class !!")
-
-            return False
+            sys.exit(0)
 
     def _check_promt_structure(self, promts: list[Any]) -> bool:
         for promet in promts:
@@ -80,14 +84,14 @@ class Validation(BaseModel):
             except ValidationError as e:
                 print(f"Error in :\n\t{e.errors()[0]["loc"][0]}")
                 print(e.errors()[0]["msg"])
-                return False
+                sys.exit(0)
             except Exception as e:
                 print(e)
                 print(
                     "\n\n\nThe error in the _check_promt_structure"
                     " function in the valodation class !!"
                 )
-                return False
+                sys.exit(0)
         self.promets_list.append(None)
         return True
 
@@ -108,16 +112,16 @@ class Validation(BaseModel):
                 "Hint: Comment not allowed in json file, so if you use"
                 " them remove them !!"
             )
-            return False
+            sys.exit(0)
         except FileNotFoundError:
             print(f"Error: The file {self.promet_file_path} not found !!")
-            return False
+            sys.exit(0)
         except Exception as e:
             print(e)
             print(
                 "\n\n\nThe error in the _check_promt_file"
                 " function in the valodation class !!")
-            return False
+            sys.exit(0)
 
     def check_all(self) -> bool:
         return (self._check_function_defention_file()

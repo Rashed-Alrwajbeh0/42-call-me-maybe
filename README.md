@@ -258,16 +258,13 @@ The output is a structured function call, not the result of executing the multip
 
 ## Resources
 
-- [Python documentation](https://docs.python.org/3/)
+- [json validation using pydantic](https://youtu.be/_AYgfnvw7r0?si=pZQSPRS0BaX9iPDl)
 - [Python JSON module](https://docs.python.org/3/library/json.html)
-- [NumPy documentation](https://numpy.org/doc/stable/)
 - [Pydantic documentation](https://docs.pydantic.dev/latest/)
 - [Hugging Face text generation strategies](https://huggingface.co/docs/transformers/generation_strategies)
 - [uv documentation](https://docs.astral.sh/uv/)
-- [Flake8 documentation](https://flake8.pycqa.org/)
-- [Mypy documentation](https://mypy.readthedocs.io/)
 - The `llm_sdk` materials provided for the activity.
 
 ### Use of AI
 
-ChatGPT was used as a learning and debugging assistant during the development of this project. It helped explain tokenization, logits, softmax, token masking and constrained decoding. It also assisted with debugging JSON escaping, investigating parameter extraction issues, reviewing Flake8 and Mypy errors, and formatting Python source code. AI assistance was also used to draft and organize this README based on the implementation and project requirements.
+ChatGPT was used as a learning and debugging assistant during the development of this project. It helped explain tokenization, logits, softmax, token masking and constrained decoding. It also assisted with debugging JSON escaping, investigating parameter extraction issues, reviewing Flake8.
